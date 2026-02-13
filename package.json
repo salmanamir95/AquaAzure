@@ -2,17 +2,24 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
     "globals": "^17.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7"
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.8.1"
   },
   "scripts": {
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-  "*.{js,jsx}": "eslint --fix"
+  "lint": "eslint . --cache --max-warnings=0",
+  "lint:fix": "eslint . --fix --cache",
+  "prepare": "husky"
 },
+  "lint-staged": {
+  "*.{js,jsx}": [
+    "eslint --fix --max-warnings=0",
+    "prettier --write"
+  ]
+}
+,
   "type": "module"
 }
